@@ -454,6 +454,19 @@ export function useAppController() {
     setError("");
   }, [setError, setSuccess, setUser, setMe]);
 
+  const onSaveTheme = useCallback(async (theme) => {
+    const previous = me?.theme || "default";
+    const setTheme = (next) => setMe((prev) => (prev ? { ...prev, theme: next } : prev));
+    setError("");
+    setTheme(theme);
+    try {
+      await meApi.updateTheme(theme);
+    } catch (err) {
+      setTheme(previous);
+      setError(err?.message || "Could not save your theme.");
+    }
+  }, [me, setError, setMe]);
+
   const onChangePassword = useCallback(async ({ currentPassword, newPassword }) => {
     setError("");
     setSuccess("");
@@ -579,6 +592,7 @@ export function useAppController() {
       onSubmitPasswordReset,
       onSaveAccountProfile,
       onChangePassword,
+      onSaveTheme,
 
       onCreateGroup: dashboardController.actions.onCreateGroup,
       onCreateInvite: dashboardController.actions.onCreateInvite,

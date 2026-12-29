@@ -199,7 +199,8 @@ export const authApi = {
 export const meApi = {
   fetchMe: () => api("/api/v1/me"),
   changePassword: (currentPassword, newPassword) =>
-    api("/api/v1/me/password", "POST", { currentPassword, newPassword })
+    api("/api/v1/me/password", "POST", { currentPassword, newPassword }),
+  updateTheme: (theme) => api("/api/v1/me/theme", "PUT", { theme })
 };
 
 export const groupsApi = {

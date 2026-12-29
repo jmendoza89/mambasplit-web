@@ -1,0 +1,262 @@
+/* ==========================================================================
+   SKIN A — "Runner Interface": dark HUD / terminal.
+   Inspired by the graphic-realism + retro-futurism school of game UI.
+   Original marks only. Tokens from docs/marathon-style-brief.md section 7A.
+   ========================================================================== */
+
+html[data-skin="a"] {
+  color-scheme: dark;
+
+  --sk-bg: #080a0e;
+  --sk-surface: #0e1218;
+  --sk-surface-2: #141a22;
+  --sk-card: #0e1218;
+  --sk-input: #141a22;
+  --sk-line: #6b7280;
+  --sk-line-soft: #2b2f36;
+  --sk-card-line: #2b2f36;
+  --sk-rule: #2b2f36;
+  --sk-text: #e8eddf;
+  --sk-text-2: #b9c0b0;
+  --sk-muted: #8b93a1;
+  --sk-accent: #c2fe0b;
+  --sk-accent-ink: #080a0e;
+  --sk-accent-text: #c2fe0b;
+  --sk-accent-edge: #c2fe0b;
+  --sk-link: #c2fe0b;
+  --sk-focus: #01ffff;
+  --sk-focus-ring: rgba(1, 255, 255, 0.25);
+  --sk-pos: #c2fe0b;
+  --sk-neg: #ff4fa8;
+  --sk-warn: #ff5500;
+  --sk-danger: #ff3b3b;
+  --sk-cyan-text: #14d4d4;
+  --sk-bw: 1px;
+  --sk-display-tracking: -0.01em;
+
+  --sk-font-display: "Archivo", "Arial Narrow", sans-serif;
+  --sk-font-label: "Chakra Petch", "Archivo", sans-serif;
+  --sk-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --sk-font-body: "Archivo", "Segoe UI", sans-serif;
+
+  --sk-google-bg: #131314;
+  --sk-google-ink: #e3e3e3;
+  --sk-google-line: #8e918f;
+  --sk-btn-bg: #c2fe0b;
+  --sk-btn-ink: #080a0e;
+  --sk-stripe: #c2fe0b;
+  --sk-btn-border: #c2fe0b;
+  --sk-btn-shadow: 3px 3px 0 rgba(194, 254, 11, 0.28);
+  --sk-btn-shadow-hover: 5px 5px 0 rgba(194, 254, 11, 0.4);
+  --sk-hover-bg: #080a0e;
+  --sk-hover-ink: #c2fe0b;
+  --sk-hover-border: #c2fe0b;
+
+  --sk-card-shadow: none;
+  --sk-card-shadow-hover: 4px 4px 0 #c2fe0b;
+
+  --sk-avatar-bg: #141a22;
+  --sk-avatar-ink: #c2fe0b;
+  --sk-avatar-line: #2b2f36;
+
+  --sk-scrim: rgba(4, 5, 8, 0.82);
+  --sk-modal: #0e1218;
+  --sk-modal-line: #c2fe0b;
+  --sk-modal-shadow: 8px 8px 0 rgba(194, 254, 11, 0.2);
+  --sk-modal-head: #c2fe0b;
+  --sk-modal-head-ink: #080a0e;
+}
+
+/* ---- canvas: black field, static lattice, faint scanlines ---- */
+html[data-skin="a"] body {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 255, 255, 0.018) 2px 3px),
+    var(--sk-bg);
+}
+
+html[data-skin="a"] .page-bg {
+  background-image:
+    linear-gradient(to right, rgba(232, 237, 223, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 237, 223, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* lime edge slab with rotated, decorative legend */
+html[data-skin="a"] body::before {
+  content: "SESSION 0001 // SECURE CHANNEL // MAMBA-SPLIT TERMINAL";
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  background: var(--sk-accent);
+  color: var(--sk-accent-ink);
+  writing-mode: vertical-rl;
+  text-align: center;
+  font: 700 10px/26px var(--sk-font-label);
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-skin="a"] .app-shell {
+  margin-right: max(3vw, 44px);
+}
+
+@media (max-width: 760px) {
+  html[data-skin="a"] body::before {
+    display: none;
+  }
+  html[data-skin="a"] .app-shell {
+    margin-right: auto;
+  }
+}
+
+/* ---- header ---- */
+html[data-skin="a"] .brand-row h1 {
+  color: var(--sk-text);
+}
+
+html[data-skin="a"] .brand-row {
+  border-bottom: 1px solid var(--sk-line-soft);
+  position: relative;
+}
+
+/* hazard stripe under the header */
+html[data-skin="a"] .brand-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 6px;
+  width: 140px;
+  background: repeating-linear-gradient(135deg, #c2fe0b 0 8px, #080a0e 8px 16px);
+}
+
+/* ---- chamfered, plus-marked panels ---- */
+html[data-skin="a"] .card,
+html[data-skin="a"] .panel,
+html[data-skin="a"] .section-panel,
+html[data-skin="a"] .hero-panel,
+html[data-skin="a"] .account-summary-card,
+html[data-skin="a"] .account-avatar-panel {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  border-color: var(--sk-line-soft);
+  border-top-color: var(--sk-accent);
+}
+
+html[data-skin="a"] .card::after,
+html[data-skin="a"] .panel::after {
+  content: "+";
+  position: absolute;
+  left: 6px;
+  bottom: 2px;
+  font: 400 14px/1 var(--sk-font-mono);
+  color: var(--sk-line);
+  pointer-events: none;
+}
+
+/* hero strip = tick-ruler + lime stat numbers */
+html[data-skin="a"] .dashboard-hero,
+html[data-skin="a"] .group-hero {
+  background: var(--sk-surface-2);
+  border-top-color: var(--sk-accent);
+  clip-path: none; /* dropdown menus live inside the hero */
+}
+
+html[data-skin="a"] .dashboard-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 24px;
+  bottom: 0;
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, #6b7280 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #6b7280 0 1px, transparent 1px 40px) bottom / 100% 8px no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+html[data-skin="a"] .dashboard-hero-balance-box {
+  border-color: var(--sk-line-soft);
+  border-left: 3px solid var(--sk-accent);
+}
+
+/* group cards: chamfered corner */
+html[data-skin="a"] .group-summary-card {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+html[data-skin="a"] .group-summary-card:hover {
+  clip-path: none;
+}
+
+html[data-skin="a"] .group-summary-title {
+  font-family: var(--sk-font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+/* ---- inputs: lime underline on focus ---- */
+html[data-skin="a"] input:focus,
+html[data-skin="a"] select:focus {
+  border-bottom: 3px solid var(--sk-accent);
+}
+
+/* ---- buttons: bracket labels on primary ---- */
+html[data-skin="a"] .btn-primary::before,
+html[data-skin="a"] .btn-settle::before {
+  content: "[ ";
+  opacity: 0.55;
+}
+
+html[data-skin="a"] .btn-primary::after,
+html[data-skin="a"] .btn-settle::after {
+  content: " ]";
+  opacity: 0.55;
+}
+
+/* ---- modal: bracketed title bar ---- */
+html[data-skin="a"] .modal-card {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+html[data-skin="a"] .modal-header h3::before {
+  content: "[ ";
+}
+
+html[data-skin="a"] .modal-header h3::after {
+  content: " ]";
+}
+
+/* ---- expense / member rows ---- */
+html[data-skin="a"] .expense-title,
+html[data-skin="a"] .member-name {
+  font-family: var(--sk-font-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Dev-only Perf toggle: compact, accent-colored chip. */
+html[data-skin="a"] .dev-perf-overlay button.dev-perf-toggle {
+  width: auto;
+  min-height: 36px;
+  padding: 0 18px;
+  background: #ff4fa8;
+  color: #080a0e;
+  border: 2px solid #ff4fa8;
+  box-shadow: 3px 3px 0 rgba(255, 79, 168, 0.35);
+}
+
+/* Clear the right-edge slab. */
+html[data-skin="a"] .dev-perf-overlay {
+  right: 44px;
+}

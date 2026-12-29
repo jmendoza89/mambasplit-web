@@ -1,0 +1,454 @@
+/* ==========================================================================
+   SKIN B — "Corporate Propaganda Zine": light print / poster.
+   Paper, ink, hard offset shadows, stamps, ledger rules, halftone.
+   Original marks only. Tokens from docs/marathon-style-brief.md section 7B.
+   ========================================================================== */
+
+html[data-skin="b"] {
+  color-scheme: light;
+
+  --sk-paper: #edebe4;
+  --sk-ink: #0b0b0b;
+  --sk-violet: #3601fb;
+  --sk-lime: #c2fe0b;
+
+  --sk-bg: #edebe4;
+  --sk-surface: #f6f4ec;
+  --sk-surface-2: #e2dfd5;
+  --sk-card: #ffffff;
+  --sk-input: #ffffff;
+  --sk-line: #0b0b0b;
+  --sk-line-soft: #b8b5a8;
+  --sk-card-line: #0b0b0b;
+  --sk-rule: #0b0b0b;
+  --sk-text: #0b0b0b;
+  --sk-text-2: #3a3a36;
+  --sk-muted: #5b5b55;
+  --sk-accent: #c2fe0b;
+  --sk-accent-ink: #0b0b0b;
+  --sk-accent-text: #3601fb;
+  --sk-accent-edge: #0b0b0b;
+  --sk-link: #3601fb;
+  --sk-focus: #3601fb;
+  --sk-focus-ring: rgba(54, 1, 251, 0.22);
+  --sk-pos: #0b0b0b;
+  --sk-neg: #c7005f;
+  --sk-warn: #b8360a;
+  --sk-danger: #b3002d;
+  --sk-cyan-text: #006f6f;
+  --sk-bw: 2px;
+  --sk-display-tracking: -0.02em;
+
+  --sk-font-display: "Archivo", "Arial Narrow", sans-serif;
+  --sk-font-label: "Space Mono", ui-monospace, Consolas, monospace;
+  --sk-font-mono: "Space Mono", ui-monospace, Consolas, monospace;
+  --sk-font-body: "Archivo", "Segoe UI", sans-serif;
+
+  --sk-google-bg: #ffffff;
+  --sk-google-ink: #1f1f1f;
+  --sk-google-line: #747775;
+  --sk-btn-bg: #0b0b0b;
+  --sk-btn-ink: #edebe4;
+  --sk-stripe: #0b0b0b;
+  --sk-btn-border: #0b0b0b;
+  --sk-btn-shadow: 4px 4px 0 #3601fb;
+  --sk-btn-shadow-hover: 6px 6px 0 #0b0b0b;
+  --sk-hover-bg: #c2fe0b;
+  --sk-hover-ink: #0b0b0b;
+  --sk-hover-border: #0b0b0b;
+
+  --sk-card-shadow: 5px 5px 0 #0b0b0b;
+  --sk-card-shadow-hover: 8px 8px 0 #3601fb;
+
+  --sk-avatar-bg: #c2fe0b;
+  --sk-avatar-ink: #0b0b0b;
+  --sk-avatar-line: #0b0b0b;
+
+  --sk-scrim: rgba(11, 11, 11, 0.6);
+  --sk-modal: #e2dfd5;
+  --sk-modal-line: #0b0b0b;
+  --sk-modal-shadow: 10px 10px 0 #0b0b0b;
+  --sk-modal-head: #0b0b0b;
+  --sk-modal-head-ink: #edebe4;
+}
+
+/* ---- canvas: paper + faint halftone ---- */
+html[data-skin="b"] body {
+  background:
+    radial-gradient(rgba(11, 11, 11, 0.09) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    var(--sk-bg);
+  padding-top: 26px;
+}
+
+html[data-skin="b"] .page-bg {
+  background-image: linear-gradient(to right, rgba(11, 11, 11, 0.05) 1px, transparent 1px);
+  background-size: 120px 100%;
+  opacity: 1;
+}
+
+/* notice ticker pinned to the top edge (decorative) */
+html[data-skin="b"] body::before {
+  content: "NOTICE // ALL EXPENSES ARE SUBJECT TO AUDIT // FORM 1-A // REV B // KEEP THIS COPY FOR YOUR RECORDS // NOTICE // ALL EXPENSES ARE SUBJECT TO AUDIT //";
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+  font: 700 11px/26px var(--sk-font-mono);
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---- header: giant wordmark with misregistered print ---- */
+html[data-skin="b"] .brand-row {
+  border-bottom: 4px solid var(--sk-ink);
+  position: relative;
+}
+
+html[data-skin="b"] .brand-row h1 {
+  font-size: clamp(1.75rem, 4.4vw, 3.6rem);
+  text-shadow: 3px 3px 0 #ea027e;
+}
+
+html[data-skin="b"] .brand-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 6px;
+  background: repeating-linear-gradient(135deg, #0b0b0b 0 8px, #c2fe0b 8px 16px);
+}
+
+html[data-skin="b"] .brand-mark {
+  border: 3px solid var(--sk-ink);
+  box-shadow: 4px 4px 0 var(--sk-ink);
+}
+
+html[data-skin="b"] .brand-row p {
+  color: var(--sk-ink);
+}
+
+html[data-skin="b"] .app-shell {
+  margin-top: 34px;
+}
+
+/* ---- panels: ruled, hard shadow, registration marks ---- */
+html[data-skin="b"] .card,
+html[data-skin="b"] .panel {
+  background: var(--sk-surface);
+  border: 3px solid var(--sk-ink);
+  box-shadow: 8px 8px 0 var(--sk-ink);
+  position: relative;
+}
+
+html[data-skin="b"] .card::before,
+html[data-skin="b"] .card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--sk-ink), var(--sk-ink)) center / 100% 2px no-repeat,
+    linear-gradient(var(--sk-ink), var(--sk-ink)) center / 2px 100% no-repeat;
+}
+
+html[data-skin="b"] .card::before {
+  top: -9px;
+  left: -9px;
+}
+
+html[data-skin="b"] .card::after {
+  right: -9px;
+  bottom: -9px;
+}
+
+/* ink slab hero strips */
+html[data-skin="b"] .dashboard-hero,
+html[data-skin="b"] .group-hero {
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+  border: 3px solid var(--sk-ink);
+  box-shadow: 6px 6px 0 var(--sk-violet);
+}
+
+html[data-skin="b"] .dashboard-hero h1,
+html[data-skin="b"] .dashboard-hero h2,
+html[data-skin="b"] .dashboard-hero h3,
+html[data-skin="b"] .group-hero h1,
+html[data-skin="b"] .group-hero h2,
+html[data-skin="b"] .group-hero h3 {
+  color: var(--sk-paper);
+}
+
+html[data-skin="b"] .dashboard-hero-balance-box {
+  border-color: var(--sk-paper);
+  background: transparent;
+}
+
+html[data-skin="b"] .dashboard-hero-balance-label,
+html[data-skin="b"] .group-hero-balance-label,
+html[data-skin="b"] .dashboard-hero small,
+html[data-skin="b"] .group-hero small {
+  color: #cfccc0;
+}
+
+html[data-skin="b"] .dashboard-hero .is-positive,
+html[data-skin="b"] .group-hero .is-positive {
+  color: var(--sk-lime);
+}
+
+html[data-skin="b"] .dashboard-hero .is-negative,
+html[data-skin="b"] .group-hero .is-negative {
+  color: #ff7ab8;
+}
+
+/* buttons that live on the ink slab invert (menu items excluded) */
+html[data-skin="b"] .dashboard-hero .btn-hero-action,
+html[data-skin="b"] .group-hero button:not([role="menuitem"]),
+html[data-skin="b"] .dashboard-hero button:not([role="menuitem"]) {
+  background: var(--sk-lime);
+  color: var(--sk-ink);
+  border-color: var(--sk-lime);
+  box-shadow: 4px 4px 0 var(--sk-paper);
+}
+
+html[data-skin="b"] .dashboard-hero button:not([role="menuitem"]):hover:not(:disabled),
+html[data-skin="b"] .group-hero button:not([role="menuitem"]):hover:not(:disabled) {
+  background: var(--sk-paper);
+  border-color: var(--sk-paper);
+  box-shadow: 4px 4px 0 var(--sk-lime);
+}
+
+/* ---- cards: collapse shadow on hover (the print "slap") ---- */
+html[data-skin="b"] .group-summary-card,
+html[data-skin="b"] .expense-card,
+html[data-skin="b"] .member-card,
+html[data-skin="b"] .settled-group-card {
+  box-shadow: 4px 4px 0 var(--sk-ink);
+}
+
+html[data-skin="b"] .group-summary-card:hover,
+html[data-skin="b"] .expense-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--sk-ink);
+  border-color: var(--sk-ink);
+}
+
+html[data-skin="b"] .group-summary-title {
+  font-family: var(--sk-font-display);
+  font-stretch: 112%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* money tone: lime highlighter for "you are owed", magenta for "you owe" */
+html[data-skin="b"] .gets-back,
+html[data-skin="b"] .is-positive,
+html[data-skin="b"] .positive,
+html[data-skin="b"] .received {
+  background: linear-gradient(transparent 52%, var(--sk-lime) 52%);
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+html[data-skin="b"] .dashboard-hero .is-positive,
+html[data-skin="b"] .group-hero .is-positive {
+  background: none;
+  padding: 0;
+}
+
+/* ---- buttons: stamped ---- */
+html[data-skin="b"] button {
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+}
+
+html[data-skin="b"] .btn-ghost:hover:not(:disabled),
+html[data-skin="b"] .btn-inline:hover:not(:disabled) {
+  background: var(--sk-lime);
+  color: var(--sk-ink);
+  border-color: var(--sk-ink);
+}
+
+html[data-skin="b"] .btn-primary::after,
+html[data-skin="b"] .btn-settle::after {
+  content: " \2192";
+}
+
+/* ---- stamp badges ---- */
+html[data-skin="b"] .summary-chip,
+html[data-skin="b"] .group-role-chip,
+html[data-skin="b"] .dashboard-friend-status-badge,
+html[data-skin="b"] .settle-direction-pill,
+html[data-skin="b"] .settled-toggle-pill {
+  transform: rotate(-2deg);
+  border-color: var(--sk-ink);
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+}
+
+html[data-skin="b"] .dashboard-friend-status-badge.is-accepted {
+  background: var(--sk-lime);
+  color: var(--sk-ink);
+  border-color: var(--sk-ink);
+}
+
+html[data-skin="b"] .dashboard-friend-status-badge.is-pending {
+  background: #ff5500;
+  color: var(--sk-ink);
+  border-color: var(--sk-ink);
+}
+
+/* ---- inputs: white form boxes ---- */
+html[data-skin="b"] input,
+html[data-skin="b"] select,
+html[data-skin="b"] textarea {
+  border-width: 2px;
+}
+
+html[data-skin="b"] input:focus,
+html[data-skin="b"] select:focus,
+html[data-skin="b"] textarea:focus {
+  border-color: var(--sk-violet);
+  box-shadow: 4px 4px 0 var(--sk-lime);
+}
+
+html[data-skin="b"] label {
+  display: inline-block;
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+  padding: 3px 8px 2px;
+  margin-bottom: 0;
+}
+
+html[data-skin="b"] label::before {
+  color: var(--sk-lime);
+}
+
+/* ---- alerts: ledger notice bands ---- */
+html[data-skin="b"] .alert {
+  background: var(--sk-paper);
+  border: 3px solid var(--sk-ink);
+  border-left: 14px solid var(--sk-danger);
+  box-shadow: 4px 4px 0 var(--sk-ink);
+  color: var(--sk-ink);
+}
+
+html[data-skin="b"] .alert::before {
+  content: "ERROR: ";
+}
+
+html[data-skin="b"] .alert-success {
+  border-left-color: var(--sk-lime);
+}
+
+html[data-skin="b"] .alert-success::before {
+  content: "NOTICE: ";
+  color: var(--sk-ink);
+}
+
+/* ---- modal: numbered form ---- */
+html[data-skin="b"] .modal-overlay {
+  background:
+    radial-gradient(rgba(237, 235, 228, 0.07) 1px, transparent 1.6px) 0 0 / 8px 8px,
+    var(--sk-scrim);
+}
+
+html[data-skin="b"] .modal-header h3::before {
+  content: "FORM 7-B / ";
+  color: var(--sk-lime);
+}
+
+html[data-skin="b"] .modal-card {
+  border-width: 3px;
+}
+
+/* ---- menus ---- */
+html[data-skin="b"] .account-menu-dropdown,
+html[data-skin="b"] .group-avatar-menu-dropdown,
+html[data-skin="b"] .summary-chip-menu {
+  background: var(--sk-card);
+  border: 3px solid var(--sk-ink);
+  box-shadow: 5px 5px 0 var(--sk-ink);
+}
+
+/* ---- expense / member rows ---- */
+html[data-skin="b"] .expense-title,
+html[data-skin="b"] .member-name {
+  font-family: var(--sk-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+html[data-skin="b"] .expense-date-stack {
+  border-color: var(--sk-ink);
+  transform: rotate(-3deg);
+}
+
+/* ---- auth: lime poster beside a white ruled form ---- */
+html[data-skin="b"] .hero-panel {
+  background: var(--sk-lime);
+  border: 3px solid var(--sk-ink);
+  box-shadow: 8px 8px 0 var(--sk-ink);
+}
+
+html[data-skin="b"] .hero-panel,
+html[data-skin="b"] .hero-panel h2,
+html[data-skin="b"] .hero-panel p {
+  color: var(--sk-ink);
+}
+
+html[data-skin="b"] .hero-panel h2 {
+  -webkit-text-stroke: 0;
+  text-shadow: 3px 3px 0 #ffffff;
+}
+
+html[data-skin="b"] .hero-panel::after {
+  content: "01";
+  position: absolute;
+  right: -12px;
+  bottom: -64px;
+  font: 900 14rem/1 var(--sk-font-display);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(11, 11, 11, 0.35);
+  pointer-events: none;
+}
+
+html[data-skin="b"] .hero-panel .chip {
+  background: var(--sk-paper);
+  border-color: var(--sk-ink);
+}
+
+html[data-skin="b"] .hero-panel .chip.is-active {
+  background: var(--sk-ink);
+  color: var(--sk-lime);
+}
+
+html[data-skin="b"] .auth-form {
+  position: relative;
+}
+
+html[data-skin="b"] .auth-form h3::before {
+  content: "FORM 1-A / ";
+  color: var(--sk-violet);
+}
+
+/* Dev-only Perf toggle: compact, accent-colored chip. */
+html[data-skin="b"] .dev-perf-overlay button.dev-perf-toggle {
+  width: auto;
+  min-height: 36px;
+  padding: 0 18px;
+  background: #3601fb;
+  color: #ffffff;
+  border: 2px solid #0b0b0b;
+  box-shadow: 4px 4px 0 #0b0b0b;
+}
