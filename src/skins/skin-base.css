@@ -1,0 +1,893 @@
+/* ==========================================================================
+   Shared structure for the two redesign skins (A = Runner HUD, B = Print Zine).
+   Everything here is VISUAL ONLY and consumes --sk-* tokens defined per skin.
+   Scoped so the original ("default") look is untouched.
+   ========================================================================== */
+
+html:is([data-skin="a"], [data-skin="b"]) {
+  /* ---- global resets: hard edges, no blur, no gradients-by-default ---- */
+  & *,
+  & *::before,
+  & *::after {
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  & * {
+    color: inherit;
+  }
+
+  & body {
+    background: var(--sk-bg);
+    color: var(--sk-text);
+    font-family: var(--sk-font-body);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  & ::selection {
+    background: var(--sk-accent);
+    color: var(--sk-accent-ink);
+  }
+
+  & .orb {
+    display: none;
+  }
+
+  & .page-bg {
+    opacity: 1;
+  }
+
+  & .app-shell {
+    width: min(1240px, 94vw);
+    margin: 28px auto 64px;
+  }
+
+  /* ---- typography ---- */
+  & h1,
+  & h2,
+  & h3,
+  & h4 {
+    font-family: var(--sk-font-display);
+    text-transform: uppercase;
+    letter-spacing: var(--sk-display-tracking);
+    line-height: 0.95;
+    word-spacing: 0.14em;
+    color: var(--sk-text);
+  }
+
+  & h3 {
+    font-size: 1.25rem;
+  }
+
+  & h4 {
+    font-family: var(--sk-font-label);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  & label,
+  & small,
+  & .hero-kicker,
+  & .account-eyebrow,
+  & .group-hero-kicker {
+    font-family: var(--sk-font-label);
+    color: var(--sk-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  & small {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-family: var(--sk-font-mono);
+    font-size: 0.74rem;
+  }
+
+  & p {
+    color: var(--sk-text-2);
+  }
+
+  & a {
+    color: var(--sk-link);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  & code {
+    font-family: var(--sk-font-mono);
+  }
+
+  /* money & numbers are always mono + tabular */
+  & [class*="balance-value"],
+  & [class*="-amount"],
+  & .group-summary-balance,
+  & .member-balance,
+  & .expense-summary-amount,
+  & .settle-chip-balance,
+  & .dashboard-friend-accordion-balance-amount,
+  & .dashboard-hero-balance-value,
+  & .group-hero-balance-value {
+    font-family: var(--sk-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- brand header ---- */
+  & .brand-row {
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: var(--sk-bw) solid var(--sk-rule);
+  }
+
+  & .brand-row h1 {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    color: var(--sk-text);
+  }
+
+  & .brand-row p {
+    margin: 8px 0 0;
+    font-family: var(--sk-font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sk-muted);
+  }
+
+  & .brand-row p::before {
+    content: "// ";
+    color: var(--sk-accent-text);
+  }
+
+  & .brand-mark {
+    width: 52px;
+    height: 52px;
+    background: var(--sk-accent);
+    box-shadow: none;
+    position: relative;
+    flex: none;
+  }
+
+  & .brand-mark::before,
+  & .brand-mark::after {
+    content: "";
+    position: absolute;
+    background: var(--sk-accent-ink);
+  }
+
+  /* a split-bill glyph: a bar cut in two with a notch */
+  & .brand-mark::before {
+    left: 10px;
+    right: 10px;
+    top: 14px;
+    height: 6px;
+  }
+
+  & .brand-mark::after {
+    left: 10px;
+    width: 14px;
+    bottom: 14px;
+    height: 14px;
+    box-shadow: 18px 0 0 -4px var(--sk-accent-ink);
+  }
+
+  /* ---- surfaces ---- */
+  & .card,
+  & .panel,
+  & .hero-panel,
+  & .section-panel,
+  & .dashboard-hero,
+  & .group-hero,
+  & .group-summary-card,
+  & .expense-card,
+  & .member-card,
+  & .settled-group-card,
+  & .account-summary-card,
+  & .account-avatar-panel,
+  & .hero-stat-card,
+  & .dashboard-social-sidebar,
+  & .dashboard-sidebar-panel,
+  & .settle-up-modal,
+  & .friends-search-shell,
+  & .dashboard-friend-accordion-item,
+  & .group-diagnostics-grid,
+  & [class*="dashboard-invite-card"] {
+    background: var(--sk-surface);
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-line-soft);
+    box-shadow: none;
+    color: var(--sk-text);
+  }
+
+  & .card,
+  & .panel {
+    border-color: var(--sk-line);
+  }
+
+  & .group-summary-card,
+  & .expense-card,
+  & .member-card,
+  & .settled-group-card {
+    background: var(--sk-card);
+    border-color: var(--sk-card-line);
+    box-shadow: var(--sk-card-shadow);
+    transition:
+      transform 120ms steps(3, end),
+      box-shadow 120ms steps(3, end),
+      border-color 120ms steps(3, end),
+      background-color 120ms steps(3, end);
+  }
+
+  & .group-summary-card:hover,
+  & .expense-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--sk-card-shadow-hover);
+    border-color: var(--sk-accent-edge);
+  }
+
+  & .group-summary-card::before,
+  & .expense-card::before {
+    background: var(--sk-stripe);
+    border-radius: 0;
+    width: 4px;
+    top: 0;
+    bottom: 0;
+  }
+
+  /* ---- buttons ---- */
+  & button {
+    font-family: var(--sk-font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.8rem;
+    padding: 11px 18px;
+    min-height: 42px;
+    border: var(--sk-bw) solid var(--sk-line);
+    background: transparent;
+    color: var(--sk-text);
+    transition:
+      transform 110ms steps(2, end),
+      box-shadow 110ms steps(2, end),
+      background-color 110ms steps(2, end),
+      color 110ms steps(2, end);
+  }
+
+  & button:disabled {
+    opacity: 1;
+    color: var(--sk-muted);
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--sk-line-soft);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  & .btn-primary,
+  & .btn-secondary,
+  & .btn-hero-action,
+  & .btn-settle {
+    background: var(--sk-btn-bg);
+    color: var(--sk-btn-ink);
+    border-color: var(--sk-btn-border);
+    box-shadow: var(--sk-btn-shadow);
+  }
+
+  & .btn-primary:hover:not(:disabled),
+  & .btn-secondary:hover:not(:disabled),
+  & .btn-hero-action:hover:not(:disabled),
+  & .btn-settle:hover:not(:disabled) {
+    background: var(--sk-hover-bg);
+    color: var(--sk-hover-ink);
+    border-color: var(--sk-hover-border);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--sk-btn-shadow-hover);
+    filter: none;
+  }
+
+  & .btn-primary:active:not(:disabled),
+  & .btn-secondary:active:not(:disabled),
+  & .btn-settle:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  /* secondary = the quieter filled variant */
+  & .btn-secondary {
+    background: var(--sk-surface-2);
+    color: var(--sk-text);
+    border-color: var(--sk-line);
+    box-shadow: none;
+  }
+
+  & .btn-ghost,
+  & .btn-inline {
+    background: transparent;
+    color: var(--sk-link);
+    border-color: var(--sk-line);
+    box-shadow: none;
+  }
+
+  & .btn-ghost:hover:not(:disabled),
+  & .btn-inline:hover:not(:disabled) {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+    background: var(--sk-text);
+    color: var(--sk-bg);
+    border-color: var(--sk-text);
+  }
+
+  & .btn-danger {
+    background: transparent;
+    color: var(--sk-danger);
+    border-color: var(--sk-danger);
+    box-shadow: none;
+  }
+
+  & .btn-danger:hover:not(:disabled) {
+    background: var(--sk-danger);
+    color: var(--sk-bg);
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+
+  /* ---- forms ---- */
+  & input,
+  & select,
+  & textarea {
+    font-family: var(--sk-font-mono);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 12px 12px;
+    background: var(--sk-input);
+    color: var(--sk-text);
+    border: var(--sk-bw) solid var(--sk-line);
+    box-shadow: none;
+    caret-color: var(--sk-accent-text);
+  }
+
+  & input::placeholder,
+  & textarea::placeholder {
+    color: var(--sk-muted);
+    opacity: 1;
+  }
+
+  & input:focus,
+  & select:focus,
+  & textarea:focus {
+    background: var(--sk-input);
+    border-color: var(--sk-focus);
+    box-shadow: 0 0 0 3px var(--sk-focus-ring);
+  }
+
+  & button:focus-visible,
+  & a:focus-visible,
+  & [tabindex]:focus-visible {
+    outline: 3px solid var(--sk-focus);
+    outline-offset: 2px;
+  }
+
+  & label {
+    margin-bottom: 7px;
+  }
+
+  & label::before {
+    content: "// ";
+    color: var(--sk-accent-text);
+  }
+
+  & .field {
+    margin-bottom: 18px;
+  }
+
+  /* ---- alerts ---- */
+  & .alert {
+    border: var(--sk-bw) solid var(--sk-danger);
+    border-left-width: 8px;
+    background: var(--sk-surface-2);
+    color: var(--sk-text);
+    font-family: var(--sk-font-mono);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 12px 14px;
+  }
+
+  & .alert::before {
+    content: "> ERR_ ";
+    color: var(--sk-danger);
+    font-weight: 700;
+  }
+
+  & .alert-success {
+    border-color: var(--sk-accent-edge);
+    color: var(--sk-text);
+  }
+
+  & .alert-success::before {
+    content: "> OK_ ";
+    color: var(--sk-accent-text);
+  }
+
+  /* ---- avatars: square, flat ---- */
+  & .avatar,
+  & .top-user-avatar,
+  & .group-summary-avatar,
+  & .dashboard-hero-avatar,
+  & .settle-chip-avatar,
+  & .account-avatar-fallback,
+  & .account-menu-avatar-image,
+  & .account-avatar-image,
+  & .member-avatar-wrap > * {
+    background: var(--sk-avatar-bg);
+    background-image: none;
+    color: var(--sk-avatar-ink);
+    border: var(--sk-bw) solid var(--sk-avatar-line);
+    box-shadow: none;
+    font-family: var(--sk-font-label);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---- chips / badges ---- */
+  & .summary-chip,
+  & .group-role-chip,
+  & .dashboard-friend-status-badge,
+  & .settle-direction-pill,
+  & .settled-toggle-pill,
+  & .settlement-group-pill,
+  & .reset-test-badge {
+    font-family: var(--sk-font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    background: transparent;
+    color: var(--sk-text);
+    border: var(--sk-bw) solid var(--sk-line);
+  }
+
+  & .dashboard-friend-status-badge.is-accepted {
+    color: var(--sk-cyan-text);
+    border-color: var(--sk-cyan-text);
+  }
+
+  & .dashboard-friend-status-badge.is-pending {
+    color: var(--sk-warn);
+    border-color: var(--sk-warn);
+  }
+
+  /* ---- money tone ---- */
+  & .gets-back,
+  & .is-positive,
+  & .positive,
+  & .received,
+  & .dashboard-hero-balance-value.is-positive,
+  & .group-hero-balance-value.is-positive {
+    color: var(--sk-pos);
+  }
+
+  & .owes,
+  & .is-negative,
+  & .negative,
+  & .paying,
+  & .dashboard-hero-balance-value.is-negative,
+  & .group-hero-balance-value.is-negative {
+    color: var(--sk-neg);
+  }
+
+  & .settled,
+  & .is-neutral {
+    color: var(--sk-muted);
+  }
+
+  /* ---- modal ---- */
+  & .modal-overlay {
+    background: var(--sk-scrim);
+  }
+
+  & .modal-card {
+    background: var(--sk-modal);
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-modal-line);
+    box-shadow: var(--sk-modal-shadow);
+    color: var(--sk-text);
+  }
+
+  & .modal-header {
+    background: var(--sk-modal-head);
+    background-image: none;
+    border-bottom: var(--sk-bw) solid var(--sk-modal-line);
+    color: var(--sk-modal-head-ink);
+  }
+
+  & .modal-header h3,
+  & .modal-header * {
+    color: var(--sk-modal-head-ink);
+    font-size: 1.35rem;
+  }
+
+  & .modal-close {
+    min-height: 34px;
+    width: 34px;
+    padding: 0;
+    border: var(--sk-bw) solid currentColor;
+    font-family: var(--sk-font-mono);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  & .modal-close:hover {
+    background: var(--sk-modal-head-ink);
+    color: var(--sk-modal-head);
+  }
+
+  /* ---- menus / dropdowns ---- */
+  & .account-menu-dropdown,
+  & .group-avatar-menu-dropdown,
+  & .summary-chip-menu {
+    background: var(--sk-surface-2);
+    border: var(--sk-bw) solid var(--sk-line);
+    box-shadow: var(--sk-card-shadow);
+  }
+
+  & .account-menu-item,
+  & .group-avatar-menu-item,
+  & .summary-chip-option {
+    border: none;
+    min-height: 40px;
+    text-align: left;
+    width: 100%;
+  }
+
+  & .account-menu-item:hover,
+  & .group-avatar-menu-item:hover,
+  & .summary-chip-option:hover {
+    background: var(--sk-accent);
+    color: var(--sk-accent-ink);
+  }
+
+  /* ---- lists ---- */
+  & .list-empty,
+  & .list-empty-inline,
+  & .dashboard-empty-state-inline,
+  & .friend-empty-state {
+    border: var(--sk-bw) dashed var(--sk-line);
+    background: transparent;
+    color: var(--sk-muted);
+  }
+
+  /* ---- hero strips (dashboard + group) ---- */
+  & .dashboard-hero,
+  & .group-hero {
+    padding: 20px 24px;
+  }
+
+  & .dashboard-hero-balance-box,
+  & .group-hero-balance {
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    border: var(--sk-bw) solid var(--sk-line);
+    padding: 10px 16px;
+  }
+
+  & .dashboard-hero-balance-label,
+  & .group-hero-balance-label {
+    font-family: var(--sk-font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.68rem;
+    color: var(--sk-muted);
+  }
+
+  & .dashboard-hero-balance-value,
+  & .group-hero-balance-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* ---- expense row parts ---- */
+  & .expense-date-stack {
+    background: var(--sk-accent);
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-btn-border);
+    color: var(--sk-accent-ink);
+  }
+
+  & .expense-date-stack * {
+    color: var(--sk-accent-ink);
+    font-family: var(--sk-font-label);
+    font-weight: 700;
+  }
+
+  & .expense-icon-box {
+    background: var(--sk-surface-2);
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-line-soft);
+    color: var(--sk-accent-text);
+  }
+
+  & .expense-delete-icon {
+    background: var(--sk-surface-2);
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-line);
+    color: var(--sk-muted);
+    min-height: 0;
+    padding: 0;
+  }
+
+  & .expense-delete-icon:hover:not(:disabled),
+  & .expense-delete-icon:focus-visible {
+    background: var(--sk-danger);
+    border-color: var(--sk-danger);
+    color: var(--sk-bg);
+    transform: none;
+  }
+
+  /* compact buttons inside tight rows */
+  & [class*="invite"] button,
+  & .dashboard-hero button,
+  & .group-summary-card button,
+  & .settled-group-card button {
+    padding: 8px 10px;
+    min-height: 34px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- toggles / selectable chips ---- */
+  & .settle-perspective-toggle,
+  & .settle-member-chips {
+    background: transparent;
+    border: none;
+    gap: 6px;
+  }
+
+  & .settle-perspective-btn,
+  & .settle-member-chip {
+    background: transparent;
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-line);
+    color: var(--sk-text);
+    box-shadow: none;
+  }
+
+  & .settle-perspective-btn.is-active,
+  & .settle-member-chip.is-selected {
+    background: var(--sk-accent);
+    background-image: none;
+    color: var(--sk-accent-ink);
+    border-color: var(--sk-accent-edge);
+  }
+
+  & .settle-member-chip.is-selected * {
+    color: var(--sk-accent-ink);
+  }
+
+  /* ---- auth screen ---- */
+  & .hero-panel h2 {
+    max-width: 10ch;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 0.88;
+  }
+
+  & .chip {
+    background: transparent;
+    border: var(--sk-bw) solid var(--sk-line);
+    box-shadow: none;
+    border-radius: 0;
+    padding: 6px 10px;
+    font-family: var(--sk-font-label);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sk-text);
+  }
+
+  & .chip.is-active {
+    background: var(--sk-accent);
+    color: var(--sk-accent-ink);
+    border-color: var(--sk-accent-edge);
+  }
+
+  /* Google sign-in keeps neutral brand colours; only the frame changes */
+  & .btn-google-auth {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 8px 16px;
+    background: var(--sk-google-bg);
+    color: var(--sk-google-ink);
+    border: 1px solid var(--sk-google-line);
+    box-shadow: none;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-family: var(--sk-font-body);
+    font-size: 0.9rem;
+  }
+
+  & .btn-google-auth:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--sk-line);
+  }
+
+  & .btn-google-auth-mark,
+  & .btn-google-auth-copy {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+  }
+
+  & .btn-google-auth-mark svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .auth-submit-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  & .reset-test-harness,
+  & .reset-test-harness * {
+    font-family: var(--sk-font-mono);
+  }
+
+  & .reset-test-harness,
+  & .reset-test-disclosure,
+  & .reset-test-password-box {
+    background: var(--sk-surface-2);
+    background-image: none;
+    border: var(--sk-bw) dashed var(--sk-line);
+    color: var(--sk-text);
+  }
+
+  /* ---- mobile section tabs ---- */
+  & .dashboard-mobile-sections,
+  & .group-mobile-sections {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    gap: 6px;
+  }
+
+  & .dashboard-mobile-section-tab,
+  & .group-mobile-section-tab {
+    background: transparent;
+    background-image: none;
+    border: var(--sk-bw) solid var(--sk-line);
+    color: var(--sk-text);
+    box-shadow: none;
+  }
+
+  & .dashboard-mobile-section-tab.is-active,
+  & .group-mobile-section-tab.is-active {
+    background: var(--sk-accent);
+    background-image: none;
+    color: var(--sk-accent-ink);
+    border-color: var(--sk-accent-edge);
+  }
+
+  @media (max-width: 560px) {
+    & .dashboard-hero-balance-value,
+    & .group-hero-balance-value {
+      font-size: 1.25rem;
+    }
+
+    & .dashboard-hero-balance-box {
+      padding: 8px 10px;
+    }
+
+    & .dashboard-hero {
+      padding: 14px;
+    }
+  }
+
+  & [class*="balance-strip"],
+  & [class*="accordion-body"],
+  & [class*="accordion-inner"],
+  & .dashboard-friend-expense-list {
+    background: var(--sk-surface-2);
+    background-image: none;
+    border-color: var(--sk-line-soft);
+    box-shadow: none;
+  }
+
+  & .account-info-row,
+  & .account-password-panel,
+  & .account-readonly-value,
+  & .account-inline-edit,
+  & .account-password-fields,
+  & .account-fields > * {
+    background: var(--sk-card);
+    background-image: none;
+    border-color: var(--sk-line-soft);
+    box-shadow: none;
+    color: var(--sk-text);
+  }
+
+  & .account-info-row {
+    border: var(--sk-bw) solid var(--sk-card-line);
+  }
+
+  & .account-password-dots {
+    font-family: var(--sk-font-mono);
+    letter-spacing: 0.2em;
+  }
+
+  & .account-summary-card .account-summary-label,
+  & .account-summary-label {
+    color: var(--sk-accent-text) !important;
+    font-family: var(--sk-font-label);
+  }
+
+  /* ---- destructive / status colours (the global color:inherit would flatten these) ---- */
+  & .account-menu-item-danger,
+  & .group-avatar-menu-item-danger {
+    color: var(--sk-danger);
+  }
+
+  & .account-menu-item-danger:hover:not(:disabled),
+  & .group-avatar-menu-item-danger:hover:not(:disabled) {
+    background: var(--sk-danger);
+    color: var(--sk-bg);
+  }
+
+  & .reset-link-status-valid,
+  & .expense-save-status {
+    color: var(--sk-pos);
+  }
+
+  & .reset-link-status-expired,
+  & .reset-link-status-used,
+  & .reset-link-status-invalid {
+    color: var(--sk-danger);
+  }
+
+  /* ---- snappiness: no staggered entrances, no ambient animation ---- */
+  & .orb {
+    animation: none;
+  }
+
+  & .expense-card {
+    animation: none;
+  }
+
+  & .auth-wrap,
+  & .dash-wrap {
+    animation-duration: 90ms;
+  }
+
+  /* skip the page-level fade/slide-in so content is usable immediately */
+  & main.app-shell {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ---- motion: respect the user ---- */
+  @media (prefers-reduced-motion: reduce) {
+    & *,
+    & *::before,
+    & *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
