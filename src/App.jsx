@@ -8,6 +8,7 @@ import DashboardView from "./views/DashboardView";
 import ExpenseModal from "./views/ExpenseModal";
 import GroupView from "./views/GroupView";
 import AccountView from "./views/AccountView";
+import useAccountSkin from "./skins/useAccountSkin";
 import PerfOverlay from "./components/dev/PerfOverlay";
 import { itemVariants, listVariants } from "./views/animations";
 import Alerts from "./views/components/Alerts";
@@ -15,6 +16,7 @@ import Header from "./views/components/Header";
 
 export default function App() {
   const { state, actions, refs } = useAppController();
+  useAccountSkin(state.me, state.isAuthenticated);
 
   // Memoize context values to prevent unnecessary re-renders
   const authContextValue = useMemo(() => ({
@@ -156,6 +158,8 @@ export default function App() {
             onBackToDashboard={() => actions.setActiveView("dashboard")}
             onSaveAccountProfile={actions.onSaveAccountProfile}
             onChangePassword={actions.onChangePassword}
+            currentTheme={state.me?.theme || "default"}
+            onSaveTheme={actions.onSaveTheme}
           />
         ) : (
           <GroupView

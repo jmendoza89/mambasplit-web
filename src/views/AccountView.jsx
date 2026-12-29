@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { SKINS } from "../skins/skin";
 
 const EDITABLE_FIELDS = ["displayName", "email"];
 
@@ -24,7 +25,9 @@ export default function AccountView({
   busy,
   onBackToDashboard,
   onSaveAccountProfile,
-  onChangePassword
+  onChangePassword,
+  currentTheme,
+  onSaveTheme
 }) {
   const baseProfile = useMemo(
     () => createProfileState({ currentName, currentEmail }),
@@ -182,6 +185,25 @@ export default function AccountView({
               value: form.email,
               type: "email"
             })}
+
+            <div className="account-info-row">
+              <div className="account-info-head">
+                <label id="account-theme-label">Theme</label>
+              </div>
+              <div className="actions" role="group" aria-labelledby="account-theme-label">
+                {SKINS.map((skin) => (
+                  <button
+                    key={skin.id}
+                    type="button"
+                    className={currentTheme === skin.id ? "btn-primary" : "btn-ghost"}
+                    aria-pressed={currentTheme === skin.id}
+                    onClick={() => onSaveTheme(skin.id)}
+                  >
+                    {skin.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {editingField ? (
               <div className="actions">
